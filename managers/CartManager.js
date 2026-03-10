@@ -4,7 +4,7 @@ import path from "path";
 const CARTS_PATH = path.resolve("src/data/carts.json");
 
 class CartManager {
-  // ── helpers ──────────────────────────────────────────────────────────────
+
 
   async #read() {
     try {
@@ -24,7 +24,7 @@ class CartManager {
     return Math.max(...carts.map((c) => c.id)) + 1;
   }
 
-  // ── public API ────────────────────────────────────────────────────────────
+
 
   async create() {
     const carts = await this.#read();
@@ -54,10 +54,8 @@ class CartManager {
     const existingItem = cart.products.find((p) => p.product === Number(productId));
 
     if (existingItem) {
-      // Ya existe → incrementar quantity
       existingItem.quantity += 1;
     } else {
-      // Producto nuevo en el carrito
       cart.products.push({ product: Number(productId), quantity: 1 });
     }
 

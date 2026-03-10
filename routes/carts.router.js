@@ -4,7 +4,7 @@ import productManager from "../managers/ProductManager.js";
 
 const router = Router();
 
-// POST /api/carts/                         → crear carrito
+
 router.post("/", async (req, res) => {
   try {
     const newCart = await cartManager.create();
@@ -14,7 +14,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// GET /api/carts/:cid                      → productos del carrito
+
 router.get("/:cid", async (req, res) => {
   try {
     const cart = await cartManager.getById(req.params.cid);
@@ -24,12 +24,11 @@ router.get("/:cid", async (req, res) => {
   }
 });
 
-// POST /api/carts/:cid/product/:pid        → agregar producto al carrito
+
 router.post("/:cid/product/:pid", async (req, res) => {
   try {
     const { cid, pid } = req.params;
 
-    // Verificar que el producto existe antes de agregarlo
     await productManager.getById(pid);
 
     const updatedCart = await cartManager.addProduct(cid, pid);

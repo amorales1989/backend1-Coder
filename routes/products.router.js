@@ -3,7 +3,7 @@ import productManager from "../managers/ProductManager.js";
 
 const router = Router();
 
-// GET /api/products/          → todos los productos (soporta ?limit=N)
+
 router.get("/", async (req, res) => {
   try {
     const { limit } = req.query;
@@ -14,7 +14,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// GET /api/products/:pid      → producto por id
+
 router.get("/:pid", async (req, res) => {
   try {
     const product = await productManager.getById(req.params.pid);
@@ -24,7 +24,7 @@ router.get("/:pid", async (req, res) => {
   }
 });
 
-// POST /api/products/         → crear producto
+
 router.post("/", async (req, res) => {
   try {
     const newProduct = await productManager.add(req.body);
@@ -34,7 +34,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// PUT /api/products/:pid      → actualizar producto
+
 router.put("/:pid", async (req, res) => {
   try {
     const updated = await productManager.update(req.params.pid, req.body);
@@ -45,7 +45,7 @@ router.put("/:pid", async (req, res) => {
   }
 });
 
-// DELETE /api/products/:pid   → eliminar producto
+
 router.delete("/:pid", async (req, res) => {
   try {
     const deleted = await productManager.delete(req.params.pid);

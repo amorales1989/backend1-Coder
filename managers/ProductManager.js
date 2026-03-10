@@ -4,7 +4,7 @@ import path from "path";
 const PRODUCTS_PATH = path.resolve("src/data/products.json");
 
 class ProductManager {
-  // ── helpers ──────────────────────────────────────────────────────────────
+
 
   async #read() {
     try {
@@ -24,7 +24,7 @@ class ProductManager {
     return Math.max(...products.map((p) => p.id)) + 1;
   }
 
-  // ── public API ────────────────────────────────────────────────────────────
+
 
   async getAll(limit) {
     const products = await this.#read();
@@ -39,7 +39,6 @@ class ProductManager {
   }
 
   async add({ title, description, code, price, status = true, stock, category, thumbnails = [] }) {
-    // Validaciones
     if (!title || !description || !code || price == null || stock == null || !category) {
       throw new Error("Faltan campos obligatorios: title, description, code, price, stock, category");
     }
@@ -73,7 +72,6 @@ class ProductManager {
 
     if (index === -1) throw new Error(`Producto con id ${id} no encontrado`);
 
-    // No se puede actualizar el id
     const { id: _ignored, ...safeFields } = fields;
 
     products[index] = { ...products[index], ...safeFields };
