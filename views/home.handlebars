@@ -1,0 +1,17 @@
+<h1>Lista de Productos (Estática)</h1>
+
+{{#if products.length}}
+<ul>
+    {{#each products}}
+    <li>
+        <strong>{{this.title}}</strong>
+        -
+        {{this.description}}
+        - $
+        {{this.price}}
+    </li>
+    {{/each}}
+</ul>
+{{else}}
+<p>No hay productos registrados.</p>
+{{/if}}
